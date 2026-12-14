@@ -1,0 +1,11 @@
+// 让 Gradle 优先从华为云 Maven 镜像解析依赖
+allprojects {
+  buildscript {
+    repositories {
+      maven { url 'https://mirrors.huaweicloud.com/repository/maven/' }
+    }
+  }
+  repositories {
+    maven { url 'https://mirrors.huaweicloud.com/repository/maven/' }
+  }
+}

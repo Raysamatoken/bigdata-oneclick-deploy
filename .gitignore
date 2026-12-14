@@ -1,18 +1,23 @@
-# BigData OneClick Deploy
+# BigData OneClick Deploy - Docker 三节点方案
 
-# 安装包
+# 下载的安装包与构建产物缓存（由 scripts/download-packages.sh / build-azkaban.sh 生成）
+packages/
+build/
 *.tar.gz
 *.tgz
+*.zip
 *.jar
-packages/
+*.part
 
-# 日志文件
+# 运行数据与日志
+data/
+logs/
 *.log
-
-# 临时文件
 *.tmp
 *.swp
 *~
+__pycache__/
+*.pyc
 
 # 系统文件
 .DS_Store

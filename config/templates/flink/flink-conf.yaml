@@ -1,0 +1,13 @@
+# Flink 1.14.0 配置（YARN per-job 模式）
+# 说明：jobmanager/taskmanager 的绑定地址由 YARN per-job 模式自动决定，这里不配置单机地址；
+# REST 端口使用 18081，避免与 master 节点上的 Azkaban(8081) 冲突（YARN 容器与节点容器共用网络命名空间）。
+jobmanager.memory.process.size: 1600m
+taskmanager.memory.process.size: 2048m
+taskmanager.numberOfTaskSlots: 4
+parallelism.default: 1
+rest.bind-address: 0.0.0.0
+rest.port: 18081
+env.java.home: /opt/module/jdk1.8.0_202
+env.hadoop.conf.dir: /opt/module/hadoop-3.1.3/etc/hadoop
+env.yarn.conf.dir: /opt/module/hadoop-3.1.3/etc/hadoop
+classloader.check-leaked-classloader: false

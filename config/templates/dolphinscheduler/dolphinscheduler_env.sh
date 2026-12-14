@@ -1,0 +1,21 @@
+# DolphinScheduler 3.1.4 standalone-server 环境变量
+export JAVA_HOME=/opt/module/jdk1.8.0_202
+export DATABASE=mysql
+export SPRING_PROFILES_ACTIVE=mysql
+export SPRING_DATASOURCE_URL='jdbc:mysql://master:3306/dolphinscheduler?useUnicode=true&characterEncoding=UTF-8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true'
+export SPRING_DATASOURCE_USERNAME=root
+export SPRING_DATASOURCE_PASSWORD=123456
+export SPRING_DATASOURCE_DRIVER_CLASS_NAME=com.mysql.cj.jdbc.Driver
+export SPRING_SQL_INIT_MODE=never
+export SPRING_CACHE_TYPE=none
+export SPRING_JACKSON_TIME_ZONE=Asia/Shanghai
+export REGISTRY_TYPE=zookeeper
+export REGISTRY_ZOOKEEPER_CONNECT_STRING=master:2181,slave1:2181,slave2:2181
+export HADOOP_HOME=/opt/module/hadoop-3.1.3
+export HADOOP_CONF_DIR=/opt/module/hadoop-3.1.3/etc/hadoop
+export SPARK_HOME1=/opt/module/spark-3.1.1-bin-hadoop3.2
+export SPARK_HOME2=/opt/module/spark-3.1.1-bin-hadoop3.2
+export HIVE_HOME=/opt/module/apache-hive-3.1.2-bin
+export FLINK_HOME=/opt/module/flink-1.14.0
+export PYTHON_HOME=/usr
+export PATH=$HADOOP_HOME/bin:$SPARK_HOME2/bin:$JAVA_HOME/bin:$HIVE_HOME/bin:$FLINK_HOME/bin:$PATH

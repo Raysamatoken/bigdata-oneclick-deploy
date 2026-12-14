@@ -1,0 +1,12 @@
+build/
+data/
+logs/
+*.log
+*.part
+README.md
+deploy.sh
+scripts/verify.sh
+scripts/download-packages.sh
+scripts/build-azkaban.sh
+scripts/azkaban-init.gradle
+scripts/patch-azkaban.py
