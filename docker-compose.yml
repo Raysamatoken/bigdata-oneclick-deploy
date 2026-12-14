@@ -3,7 +3,7 @@ name: bigdata
 x-common: &common
   image: ${IMAGE_NAME:-bigdata-node:3.0}
   init: true
-  restart: unless-stopped
+  restart: "no"
   stop_grace_period: 90s
   healthcheck:
     test: ["CMD-SHELL", "test -f /run/bigdata-ready"]

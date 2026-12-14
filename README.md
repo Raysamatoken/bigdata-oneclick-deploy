@@ -258,3 +258,5 @@ bigdata-oneclick-deploy/
 13. **网络与主机名**：三个容器固定 IP 为 172.30.0.10/11/12，`/etc/hosts` 已修正为 IPv4 解析并移除了
     `myhostname`，`master/slave1/slave2` 均解析到对应 IPv4 地址；`172.30.0.0/24` 如与本机网络冲突可在
     `docker-compose.yml` 中整体替换网段（同时改 `scripts/container/bootstrap.sh` 的节点 IP 映射）。
+14. **自启动策略**：三个容器的重启策略为 `restart: "no"`，不会随 Docker 服务启动而自动拉起；
+    宿主机重启或 Docker 服务重启后需手动执行 `./deploy.sh start`（或 `docker compose up -d`）。
