@@ -187,6 +187,7 @@ CentOS 7 的 `nsswitch.conf` 含 `myhostname`，会导致容器内主机名解�
 - `./deploy.sh down`：删除容器与网络，**保留数据卷**；再次 `up` 时容器重建、配置重新渲染，数据仍在；
 - `./deploy.sh destroy --yes`：删除容器、网络、数据卷（彻底重置）；
 - `docker restart <容器>`：容器内已修改的配置文件不会重新渲染（标记文件 `/etc/bigdata/.configured` 仍在）。
+- 容器重启策略为 `restart: "no"`，**不会随 Docker 服务启动而自动拉起**；宿主机或 Docker 服务重启后执行 `./deploy.sh start`（或 `docker compose up -d`）恢复。
 
 ---
 
@@ -994,7 +995,7 @@ name: bigdata
 x-common: &common
   image: ${IMAGE_NAME:-bigdata-node:3.0}
   init: true
-  restart: unless-stopped
+  restart: "no"
   stop_grace_period: 90s
   healthcheck:
     test: ["CMD-SHELL", "test -f /run/bigdata-ready"]
